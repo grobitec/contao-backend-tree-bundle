@@ -1,6 +1,6 @@
 # contao-backend-tree-bundle
 
-**Contao 5.7 Erweiterung – Hierarchische Breadcrumb-Baumstruktur in der linken Backend-Navigation (`#tl_navigation`) mit größenveränderbarer linker Spalte.**
+**Contao 5.7 Erweiterung - Hierarchische Breadcrumb-Baumstruktur in der linken Backend-Navigation (`#tl_navigation`) mit größenveränderbarer linker Spalte.**
 
 > Entwickelt von **Grobitec IT-Service Jürgen Witlake** | Version 1.0.0
 
