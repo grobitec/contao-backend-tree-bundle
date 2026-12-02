@@ -1,0 +1,194 @@
+/* ==========================================================================
+   Grobitec Contao Backend Tree Bundle
+   - Hierarchische Breadcrumb-Baumstruktur in #tl_navigation
+   - Größenveränderbare linke Navigationsspalte (#left)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Größenveränderbare linke Navigationsspalte (Desktop >= 992px)
+   -------------------------------------------------------------------------- */
+@media (width >= 992px) {
+    body.be_main:not(.popup) #left {
+        position: relative;
+        width: var(--gt-left-width, 220px);
+        flex-shrink: 0;
+        min-width: 180px;
+        max-width: min(720px, 55vw);
+    }
+
+    body.be_main:not(.popup) #main {
+        width: calc(100% - var(--gt-left-width, 220px));
+        min-width: 0;
+    }
+}
+
+/* Zieh-Griff am rechten Rand der linken Spalte */
+.gt-sidebar-resizer {
+    display: none;
+}
+
+@media (width >= 992px) {
+    body.be_main:not(.popup) .gt-sidebar-resizer {
+        display: block;
+        position: absolute;
+        top: 0;
+        right: -5px;
+        width: 10px;
+        height: 100%;
+        cursor: col-resize;
+        z-index: 25;
+        touch-action: none;
+        outline: none;
+    }
+
+    body.be_main:not(.popup) .gt-sidebar-resizer::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 4px;
+        width: 2px;
+        background-color: transparent;
+        transition: background-color 0.15s ease;
+    }
+
+    body.be_main:not(.popup) #left:hover .gt-sidebar-resizer::before {
+        background-color: var(--content-border);
+    }
+
+    body.be_main:not(.popup) .gt-sidebar-resizer:hover::before,
+    body.be_main:not(.popup) .gt-sidebar-resizer:focus-visible::before,
+    body.be_main:not(.popup) .gt-sidebar-resizer.is-resizing::before {
+        background-color: var(--contao);
+    }
+}
+
+/* Globale Zustände während des Ziehens */
+html.gt-sidebar-resizing,
+html.gt-sidebar-resizing * {
+    cursor: col-resize !important;
+    user-select: none !important;
+}
+
+html.gt-sidebar-resizing iframe {
+    pointer-events: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Hierarchische Breadcrumb-Baumstruktur in #tl_navigation
+   -------------------------------------------------------------------------- */
+#tl_navigation .menu_level_1 > li.gt-has-breadcrumb-tree {
+    padding-bottom: 4px;
+}
+
+#tl_navigation .menu_level_1 > li.gt-has-breadcrumb-tree > a {
+    color: var(--text);
+    font-weight: 500;
+}
+
+#tl_navigation ul.gt-breadcrumb-tree {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    --gt-tree-step: 14px;
+}
+
+#tl_navigation li.gt-tree-item {
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+
+/* Baum-Einträge (klickbare Links & nicht-klickbare Labels bei fehlender Berechtigung) */
+#tl_navigation ul.gt-breadcrumb-tree .gt-tree-link,
+#tl_navigation ul.gt-breadcrumb-tree .gt-tree-label {
+    display: block;
+    position: relative;
+    margin: 1px 8px 1px 15px;
+    padding: 4px 10px 4px calc(36px + var(--gt-tree-depth, 0) * var(--gt-tree-step));
+    font-size: 0.78rem;
+    line-height: 1.35;
+    font-weight: 400;
+    color: var(--nav-group);
+    border-radius: var(--border-radius);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+@media (resolution >= 2dppx) {
+    #tl_navigation ul.gt-breadcrumb-tree .gt-tree-link,
+    #tl_navigation ul.gt-breadcrumb-tree .gt-tree-label {
+        font-weight: 300;
+    }
+}
+
+/* Nicht-klickbare Vorfahren (z. B. ohne Leserecht auf übergeordnete Seite) */
+#tl_navigation ul.gt-breadcrumb-tree .gt-tree-label {
+    cursor: default;
+    opacity: 0.75;
+}
+
+/* Normale Trail-Knoten leicht deutlicher als Vorfahren-Knoten */
+#tl_navigation li.gt-tree-node > .gt-tree-link {
+    color: var(--text);
+}
+
+/* Hover-Zustand */
+#tl_navigation ul.gt-breadcrumb-tree .gt-tree-link:hover,
+#tl_navigation ul.gt-breadcrumb-tree .gt-tree-link:focus-visible {
+    color: var(--text);
+    background-color: var(--nav-current);
+}
+
+/* L-förmige Baum-Verbindungslinie pro Ebene */
+#tl_navigation ul.gt-breadcrumb-tree .gt-tree-link::after,
+#tl_navigation ul.gt-breadcrumb-tree .gt-tree-label::after {
+    content: "";
+    position: absolute;
+    left: calc(22px + var(--gt-tree-depth, 0) * var(--gt-tree-step));
+    top: 1px;
+    width: 9px;
+    height: 11px;
+    border-left: 1px solid var(--tree-line);
+    border-bottom: 1px solid var(--tree-line);
+    border-bottom-left-radius: 3px;
+    pointer-events: none;
+}
+
+/* Aktives (tiefstes) Element im Breadcrumb-Baum */
+#tl_navigation li.gt-tree-current > .gt-tree-link,
+#tl_navigation li.gt-tree-current > .gt-tree-label {
+    color: var(--text);
+    background-color: var(--nav-current);
+    font-weight: 500;
+}
+
+#tl_navigation li.gt-tree-current > .gt-tree-link::before,
+#tl_navigation li.gt-tree-current > .gt-tree-label::before {
+    content: "";
+    display: block;
+    width: 3px;
+    height: 18px;
+    position: absolute;
+    top: calc(50% - 9px);
+    left: -6px;
+    background: var(--contao);
+    border-radius: 2px;
+}
+
+#tl_navigation li.gt-tree-current > .gt-tree-link::after,
+#tl_navigation li.gt-tree-current > .gt-tree-label::after {
+    border-color: var(--nav-group);
+}
+
+/* Sicherstellen, dass normale Navigationspunkte nicht in den Resizer laufen */
+@media (width >= 992px) {
+    body.be_main:not(.popup) #tl_navigation [class^="menu_level_"] a {
+        margin-right: 8px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}

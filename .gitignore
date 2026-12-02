@@ -1,0 +1,17 @@
+# Composer
+composer.phar
+/vendor/
+/composer.lock
+
+# Contao
+/files/
+/assets/
+/temp/
+/logs/
+
+# Ordner mit Unterstrich
+_*
+
+# Cache
+/var/cache/
+/var/logs/

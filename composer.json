@@ -1,0 +1,42 @@
+{
+    "name": "grobitec/contao-backend-tree-bundle",
+    "description": "Contao 5.7 Erweiterung - Hierarchische Breadcrumb-Baumstruktur in der Backend-Navigation mit größenveränderbarer linker Spalte",
+    "type": "contao-bundle",
+    "keywords": [
+        "contao",
+        "backend",
+        "tree",
+        "breadcrumb",
+        "navigation",
+        "sidebar",
+        "resize",
+        "extension"
+    ],
+    "homepage": "https://github.com/grobitec/contao-backend-tree-bundle",
+    "license": "MIT",
+    "version": "1.0.0",
+    "authors": [
+        {
+            "name": "Grobitec IT-Service Jürgen Witlake",
+            "email": "info@grobitec.de",
+            "homepage": "https://www.grobitec.de",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "source": "https://github.com/grobitec/contao-backend-tree-bundle",
+        "issues": "https://github.com/grobitec/contao-backend-tree-bundle/issues"
+    },
+    "require": {
+        "php": "^8.3",
+        "contao/core-bundle": "^5.7"
+    },
+    "autoload": {
+        "psr-4": {
+            "Grobitec\\ContaoBackendTreeBundle\\": "src/"
+        }
+    },
+    "extra": {
+        "contao-manager-plugin": "Grobitec\\ContaoBackendTreeBundle\\ContaoManager\\Plugin"
+    }
+}
