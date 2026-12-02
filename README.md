@@ -12,7 +12,7 @@ Je tiefer Elemente im Contao-Backend ineinander verschachtelt sind (z. B. versch
 
 Diese Erweiterung ergänzt das Contao-Backend um zwei Funktionen:
 
-1. **Hierarchische Baumstruktur in `#tl_navigation`:** Unterhalb des aktuell aktiven Backend-Moduls (z. B. *Artikel*, *Seiten*, *Nachrichten*, *Events*, *Formulare*, *Themes* sowie Drittanbieter-Module auf Basis von `DC_Table`) klappt automatisch eine verschachtelte Baumstruktur auf, die sämtliche Ebenen des aktuellen Breadcrumb-Pfads – einschließlich der im Breadcrumb hinter `…` verborgenen Vorfahren – übersichtlich darstellt und direkt anklickbar macht.
+1. **Hierarchische Baumstruktur in `#tl_navigation`:** Unterhalb des aktuell aktiven Backend-Moduls (z. B. *Artikel*, *Seiten*, *Nachrichten*, *Events*, *Formulare*, *Themes* sowie Drittanbieter-Module auf Basis von `DC_Table`) klappt automatisch eine verschachtelte Baumstruktur auf, die sämtliche Ebenen des aktuellen Breadcrumb-Pfads - einschließlich der im Breadcrumb hinter `…` verborgenen Vorfahren - übersichtlich darstellt und direkt anklickbar macht.
 2. **Größenveränderbare linke Navigationsspalte (`#left`):** Am rechten Rand der linken Navigationsspalte lässt sich die Spalte per Maus stufenlos breiter oder schmaler ziehen. Ein Doppelklick auf den Trennbalken setzt die Breite auf den Contao-Standard (`220px`) zurück. Die eingestellte Breite wird im Browser (`localStorage`) gespeichert und bleibt über Seitenwechsel hinweg ohne Flackern erhalten.
 
 ---
